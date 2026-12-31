@@ -8,6 +8,7 @@
 
 | Project | Overview |
 | :--- | :--- |
+| [**`VulnSc4n315`**](https://github.com/haqyhere/VulnSc4n315) | Safe-by-design hybrid web vulnerability auditor (9 domains / 57 rules + Bug Bounty Passive-Only mode) & zero-execution local SAST/SCA workbench.<br />`Python` · `FastAPI` · `OWASP` · `SAST/SCA` · `SARIF 2.1.0` · `CycloneDX` |
 | [**`agent-fence`**](https://github.com/haqyhere/agent-fence) | Zero-dependency static security scanner for AI coding agent configs, MCP servers, and instruction files.<br />`Python` · `SAST` · `MCP` · `SARIF` |
 
 <p align="center">
