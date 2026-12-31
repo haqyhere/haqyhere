@@ -17,7 +17,7 @@
 ## GitHub Stats
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=haqyhere&locale=en&mode=daily&background=45,2B0710,08070A,140E17&border=C82236&stroke=261D26&ring=FF2A3C&fire=FF5C6C&currStreakNum=ECE6DA&sideNums=FF5C6C&currStreakLabel=FF2A3C&sideLabels=D6CBD0&dates=8D8086&border_radius=12" height="165" alt="GitHub contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=haqyhere&locale=en&mode=daily&background=45,161618,070708,111113&border=3A3A3E&stroke=242428&ring=F2F2F0&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=E4E4E7&currStreakLabel=F2F2F0&sideLabels=A1A1AA&dates=71717A&border_radius=12" height="165" alt="GitHub contribution streak" />
 </div>
 
 ## Contribution Snake

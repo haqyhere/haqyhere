@@ -5,7 +5,7 @@ Generate compact, zero-dependency SVG assets for github.com/haqyhere.
 Usage:
     python3 scripts/generate_assets.py
     python3 scripts/generate_assets.py --style dafoe
-    python3 scripts/generate_assets.py --style rocksalt --accent "#ff2a3c"
+    python3 scripts/generate_assets.py --style rocksalt --accent "#f2f2f0"
     python3 scripts/generate_assets.py --only profile footer
 
 Automatically uses numpy when installed for faster projection, and falls back
@@ -28,21 +28,21 @@ except Exception:
     np = None
     HAS_NUMPY = False
 
-# ---------------- DESIGN TOKENS ----------------
-BG = "#08070a"
-BORDER = "#19151d"
-BONE = "#ece6da"
-SUB_COLOR = "#9c9196"
-DEFAULT_ACCENT = "#ff2a3c"
+# ---------------- DESIGN TOKENS (NOIR B&W) ----------------
+BG = "#070708"
+BORDER = "#1e1e22"
+BONE = "#f2f2f0"
+SUB_COLOR = "#8e8e94"
+DEFAULT_ACCENT = "#f2f2f0"
 DEFAULT_STYLE = "hacker"
 
-# Five-tone ASCII shading ramp for smooth 3D mask modeling
+# Five-tone monochrome chiaroscuro ASCII shading ramp for 3D mask modeling
 MASK_COLORS = {
-    "rim": "#c82236",
-    "dim": "#51444c",
-    "mid": "#8d8086",
-    "midhi": "#c9c0be",
-    "hi": "#f4efe4",
+    "rim": "#dcdce0",
+    "dim": "#36363a",
+    "mid": "#6e6e74",
+    "midhi": "#b4b4ba",
+    "hi": "#fafafa",
 }
 
 FONT_MONO = "'JetBrains Mono','Cascadia Code',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -507,9 +507,9 @@ def render_profile_svg(style: str = DEFAULT_STYLE, accent: str = DEFAULT_ACCENT)
         return f"""<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="HAQY — cyber security // kali linux">
 <defs>
   <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#8a1224" stop-opacity=".34"/>
-    <stop offset=".58" stop-color="#7a1020" stop-opacity=".08"/>
-    <stop offset="1" stop-color="#7a1020" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+    <stop offset=".58" stop-color="#a8a8b0" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#a8a8b0" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="eye">
     <stop offset="0" stop-color="{accent}" stop-opacity=".85"/>
@@ -531,7 +531,7 @@ def render_profile_svg(style: str = DEFAULT_STYLE, accent: str = DEFAULT_ACCENT)
   <linearGradient id="hBeam" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse">
     <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
     <stop offset="40%" stop-color="{accent}" stop-opacity=".85"/>
-    <stop offset="50%" stop-color="#ffd6dc" stop-opacity="1"/>
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
     <stop offset="60%" stop-color="{accent}" stop-opacity=".85"/>
     <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
   </linearGradient>
@@ -576,10 +576,10 @@ def render_profile_svg(style: str = DEFAULT_STYLE, accent: str = DEFAULT_ACCENT)
   <rect x="412" y="42" width="1.2" height="196" fill="url(#vRule)"/>
 
   <!-- Terminal prompt header -->
-  <text x="468" y="72" class="mono" font-size="13.5" letter-spacing="0.9"><tspan fill="{accent}" font-weight="700">root</tspan><tspan fill="#5f545c">@</tspan><tspan fill="#c9c0be" font-weight="600">kali</tspan><tspan fill="#5f545c">:</tspan><tspan fill="#8d8086">~</tspan><tspan fill="{accent}" font-weight="700">#</tspan><tspan fill="#a89ca2"> whoami</tspan></text>
-  <text x="1136" y="72" class="mono" font-size="11" letter-spacing="1.4" text-anchor="end" fill="#5e535b">tty0 · x86_64</text>
+  <text x="468" y="72" class="mono" font-size="13.5" letter-spacing="0.9"><tspan fill="{accent}" font-weight="700">root</tspan><tspan fill="#58585e">@</tspan><tspan fill="#cccccc" font-weight="600">kali</tspan><tspan fill="#58585e">:</tspan><tspan fill="#888890">~</tspan><tspan fill="{accent}" font-weight="700">#</tspan><tspan fill="#a4a4aa"> whoami</tspan></text>
+  <text x="1136" y="72" class="mono" font-size="11" letter-spacing="1.4" text-anchor="end" fill="#5a5a60">tty0 · x86_64</text>
 
-  <!-- Geometric vector wordmark HAQY + blinking crimson terminal underscore cursor -->
+  <!-- Geometric vector wordmark HAQY + blinking monochrome terminal underscore cursor -->
   <path d="{HACKER_WORDMARK_HOLLOW}" fill="{BONE}" fill-rule="evenodd"/>
   <path d="{HACKER_WORDMARK_SOLID}" fill="{BONE}"/>
   <rect x="802" y="149" width="34" height="9" rx="1.5" fill="{accent}" filter="url(#curGlow)">
@@ -601,7 +601,7 @@ def render_profile_svg(style: str = DEFAULT_STYLE, accent: str = DEFAULT_ACCENT)
 
   <!-- Domain & identity line -->
   <text x="468" y="216" class="mono" font-size="12.5" letter-spacing="2.4"><tspan fill="{BONE}" font-weight="600">CYBER SECURITY</tspan><tspan fill="{accent}" font-weight="700">  //  </tspan><tspan fill="{SUB_COLOR}">KALI LINUX</tspan></text>
-  <text x="1136" y="216" class="mono" font-size="11" letter-spacing="1.2" text-anchor="end" fill="#6b5f67">uid=0(root)</text>
+  <text x="1136" y="216" class="mono" font-size="11" letter-spacing="1.2" text-anchor="end" fill="#64646a">uid=0(root)</text>
 </g>
 <rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="none" stroke="{BORDER}" stroke-width="1.3"/>
 </svg>
@@ -610,9 +610,9 @@ def render_profile_svg(style: str = DEFAULT_STYLE, accent: str = DEFAULT_ACCENT)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="haqy — cyber security · kali linux">
 <defs>
   <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#8a1224" stop-opacity=".35"/>
-    <stop offset=".58" stop-color="#7a1020" stop-opacity=".08"/>
-    <stop offset="1" stop-color="#7a1020" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+    <stop offset=".58" stop-color="#a8a8b0" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#a8a8b0" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="eye">
     <stop offset="0" stop-color="{accent}" stop-opacity=".85"/>
@@ -664,7 +664,7 @@ def render_divider_svg(accent: str = DEFAULT_ACCENT) -> str:
     <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
     <stop offset="26%" stop-color="{accent}" stop-opacity=".75"/>
     <stop offset="44%" stop-color="{accent}" stop-opacity="1"/>
-    <stop offset="50%" stop-color="#ffd6dc" stop-opacity="1"/>
+    <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
     <stop offset="56%" stop-color="{accent}" stop-opacity="1"/>
     <stop offset="74%" stop-color="{accent}" stop-opacity=".75"/>
     <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
@@ -767,7 +767,7 @@ def main() -> None:
         choices=["hacker", *sorted(NAMES.keys())],
         help="Header style (default: hacker)",
     )
-    parser.add_argument("--accent", default=DEFAULT_ACCENT, help="Primary accent hex color (default: #ff2a3c)")
+    parser.add_argument("--accent", default=DEFAULT_ACCENT, help="Primary accent hex color (default: #f2f2f0)")
     parser.add_argument(
         "--only",
         nargs="+",
